@@ -4,8 +4,8 @@ import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
 import Layout from "../components/Layout";
 import TransactionForm from "../components/TransactionForm";
 import api from "../services/api";
+import { formatMoney as money } from "../services/money";
 
-const money = (value) => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 2 }).format(value || 0);
 const palette = ["#5478e8", "#28a879", "#f0a44b", "#9b78d0", "#e4778b", "#53a6b7", "#9ba5b4", "#d0b45a", "#7e91aa"];
 
 export default function Dashboard() {

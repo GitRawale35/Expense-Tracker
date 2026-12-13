@@ -143,6 +143,16 @@ This creates the production frontend bundle in `client/dist/`.
 
 ## API reference
 
+### Seed December 2026 demo budgets
+
+The seed script adds the December 2026 overall/category budgets and realistic expense examples for an existing account. It uses deterministic transaction keys, skips records from earlier runs, and does not change existing budgets or transactions.
+
+```bash
+docker compose exec -T backend npm run seed:december-2026 -- --email shubhamrawale123@gmail.com
+```
+
+Replace the email with the existing PocketWise account that should own the demo data. Re-running the command is safe.
+
 All request and response bodies use JSON. Protected endpoints require `Authorization: Bearer <JWT>`.
 
 | Method | Endpoint | Auth | Purpose |
