@@ -8,6 +8,7 @@ const contributionSchema = new mongoose.Schema({
 
 const savingsGoalSchema = new mongoose.Schema({
   user: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true, index: true },
+  seedKey: { type: String, trim: true, select: false },
   title: { type: String, required: true, trim: true, maxlength: 80 },
   targetAmount: { type: Number, required: true, min: 0.01 },
   targetDate: { type: Date, required: true },
@@ -16,4 +17,5 @@ const savingsGoalSchema = new mongoose.Schema({
 }, { timestamps: true });
 
 savingsGoalSchema.index({ user: 1, targetDate: 1 });
+savingsGoalSchema.index({ user: 1, seedKey: 1 }, { unique: true, partialFilterExpression: { seedKey: { $type: "string" } } });
 export default mongoose.model("SavingsGoal", savingsGoalSchema);
