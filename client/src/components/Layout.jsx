@@ -1,6 +1,6 @@
-import { Camera, Wallet, LogOut, LayoutDashboard, LoaderCircle, PiggyBank, Target, Bell, Landmark, CalendarClock, ReceiptText, ChartNoAxesCombined, CalendarDays, Settings as SettingsIcon, Sparkles, Shield } from "lucide-react";
-import { NavLink } from "react-router-dom";
-import { useRef, useState } from "react";
+import { Camera, Wallet, LogOut, LayoutDashboard, LoaderCircle, PiggyBank, Target, Bell, Landmark, CalendarClock, ReceiptText, ChartNoAxesCombined, CalendarDays, Settings as SettingsIcon, Sparkles, Shield, Menu, X } from "lucide-react";
+import { NavLink, useLocation } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
 import { useAuth } from "../context/AuthContext";
 
 async function resizeProfilePhoto(file) {
@@ -22,9 +22,21 @@ async function resizeProfilePhoto(file) {
 
 export default function Layout({ children }) {
   const { user, updateProfilePhoto, logout } = useAuth();
+  const location = useLocation();
   const fileInput = useRef(null);
+  const [navOpen, setNavOpen] = useState(false);
   const [photoSaving, setPhotoSaving] = useState(false);
   const [photoError, setPhotoError] = useState("");
+
+  useEffect(() => { setNavOpen(false); }, [location.pathname]);
+
+  useEffect(() => {
+    function closeOnEscape(event) {
+      if (event.key === "Escape") setNavOpen(false);
+    }
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, []);
 
   async function handlePhotoChange(event) {
     const file = event.target.files?.[0];
@@ -42,11 +54,15 @@ export default function Layout({ children }) {
   }
 
   return (
-    <div className="app-shell">
-      <aside className="sidebar">
+    <div className={`app-shell ${navOpen ? "nav-open" : ""}`}>
+      <button className="mobile-menu-toggle" type="button" aria-label={navOpen ? "Close navigation" : "Open navigation"} aria-expanded={navOpen} onClick={() => setNavOpen(open => !open)}>
+        {navOpen ? <X size={20}/> : <Menu size={20}/ >}
+      </button>
+      {navOpen && <button className="sidebar-backdrop" type="button" aria-label="Close navigation" onClick={() => setNavOpen(false)}/>}
+      <aside className={`sidebar ${navOpen ? "is-open" : ""}`}>
         <div className="brand"><span className="brand-icon"><Wallet size={21}/></span><span>PocketWise</span></div>
         <div className="side-label">WORKSPACE</div>
-        <nav className="sidebar-nav" aria-label="Main navigation">
+        <nav className="sidebar-nav" aria-label="Main navigation" onClick={() => setNavOpen(false)}>
           <NavLink to="/" end className={({ isActive }) => `nav-item ${isActive ? "active" : ""}`}><LayoutDashboard size={18}/> Overview</NavLink>
           <NavLink to="/budgets" className={({ isActive }) => `nav-item ${isActive ? "active" : ""}`}><PiggyBank size={18}/> Budgets</NavLink>
           <NavLink to="/goals" className={({ isActive }) => `nav-item ${isActive ? "active" : ""}`}><Target size={18}/> Savings Goals</NavLink>
